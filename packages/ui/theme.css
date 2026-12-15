@@ -1,0 +1,15 @@
+/* KalyanMithra brand tokens (shared by web + admin) */
+@theme {
+  --color-brand: #D4577E;
+  --color-brand-dark: #B23D63;
+  --color-brand-light: #FDEEF3;
+  --color-blush: #FFF0F4;
+  --color-header: #FBD9E3;
+  --color-canvas: #f8f8fa;
+  --color-ink: #292929;
+  --color-muted: #777777;
+  --color-line: #eae7ed;
+  --radius-card: 2px;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), Georgia, serif;
+}

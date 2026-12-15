@@ -1,0 +1,10 @@
+{
+  "name": "marrge-matrimony",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "node scripts/show-links.mjs && npm run dev -w @marrge/web",
+    "dev:admin": "npm run dev -w @marrge/admin",
+    "build": "npm run build --workspaces --if-present"
+  }
+}

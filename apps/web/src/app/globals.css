@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "../../../../packages/ui/theme.css";
+
+/* Scan all app source explicitly (auto-detection skips some dynamic route folders like [id]) */
+@source "../";
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-white, #fff);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbars on carousels but keep them swipeable */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sticky header offset for anchor jumps */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.25s ease-out both;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float-soft 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float, .animate-fade-up { animation: none; }
+}
+
+/* Site-wide content width: grows on large and ultra-wide screens */
+@utility site-container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1180px;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) { padding-inline: 2rem; }
+  @media (width >= 96rem) { max-width: 1440px; padding-inline: 2.5rem; }
+  @media (width >= 120rem) { max-width: 1640px; padding-inline: 3rem; }
+}
