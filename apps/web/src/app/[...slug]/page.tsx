@@ -1,4 +1,17 @@
 import { ComingSoon } from "@/components/ui/ComingSoon";
+import { blogPosts, latestArticles } from "@/data/home";
+
+// Every placeholder URL the site links to, so a static (GitHub Pages) build can pre-render them.
+export function generateStaticParams() {
+  const roots = [
+    "login", "register", "stories", "blog", "assisted", "membership", "about", "contact",
+    "family-profiles", "our-story", "privacy", "refund-policy", "safety", "terms",
+  ];
+  const posts = [...blogPosts, ...latestArticles]
+    .map((p) => (p as { slug?: string }).slug)
+    .filter((s): s is string => !!s);
+  return [...roots.map((r) => ({ slug: [r] })), ...[...new Set(posts)].map((s) => ({ slug: ["blog", s] }))];
+}
 
 const titles: Record<string, string> = {
   login: "Login",
